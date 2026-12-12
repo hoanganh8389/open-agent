@@ -81,6 +81,14 @@ test('a receipt survives a squash merge and a moved base, and says so when the w
   assert.match(oa(r, h, ['verify']).out, /DECLARED DIFFERS/);
 });
 
+test('an ignored .bizcity folder is reported with the fix, and the fix works', () => {
+  const h = dir('home'); const r = repo(); writeFileSync(join(r, '.gitignore'), '.bizcity/\n'); git(r, 'add', '-A'); git(r, 'commit', '-qm', 'ignore');
+  for (const c of [REUSE, ['claim'], ['doctor']]) assert.match(oa(r, h, c).out, /Git ignores it here/, c[0]);
+  writeFileSync(join(r, '.gitignore'), '.bizcity/*\n!.bizcity/open-agent.json\n!.bizcity/receipts/\n'); mkdirSync(join(r, '.bizcity/evidence'), { recursive: true }); writeFileSync(join(r, '.bizcity/evidence/x'), 'local');
+  for (const c of [REUSE, ['claim']]) assert.doesNotMatch(oa(r, h, c).out, /Git ignores/); assert.match(oa(r, h, ['doctor']).out, /committable\s+ok/);
+  git(r, 'add', '-A'); const f = git(r, 'diff', '--cached', '--name-only'); assert.match(f, /open-agent\.json/); assert.match(f, /receipts\/oar_/); assert.doesNotMatch(f, /evidence/, 'local evidence stays local');
+});
+
 test('unclaim revokes: the next check refuses the receipt', () => {
   const h = dir('home'); const r = repo(); oa(r, h, ['claim']); oa(r, h, REUSE); assert.equal(oa(r, h, ['verify']).code, 0);
   oa(r, h, ['unclaim']); const v = oa(r, h, ['verify']); assert.equal(v.code, 1); assert.match(v.out, /REVOKED/);

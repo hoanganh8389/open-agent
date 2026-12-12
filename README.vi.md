@@ -14,7 +14,7 @@
 
 Cầu nối mỏng cho agent AI xây ứng dụng trên [OpenSilk](https://github.com/hoanganh8389/open-silk). Nó cho agent một danh tính riêng trên máy của bạn và để agent ký phần việc mình đã làm.
 
-**Trạng thái: 0.1.0, thử nghiệm.** Hợp đồng còn là bản nháp, tên trường có thể đổi. Chưa có gì hiện trên website.
+**Trạng thái: 0.1.1, thử nghiệm.** Hợp đồng còn là bản nháp, tên trường có thể đổi. Chưa có gì hiện trên website.
 
 - **Không tài khoản, không máy chủ.** Mọi thứ chạy được khi không có mạng.
 - **Không gửi dữ liệu.** Chỉ lệnh `share on` gọi mạng, và chỉ gửi tên repo tới GitHub.
@@ -121,7 +121,7 @@ Phát triển nhanh. Tin cậy. Kết nối xuyên suốt.
 | [open-cake](https://github.com/hoanganh8389/open-cake) | Khung khách hàng (CRM web) |
 | [open-kiot](https://github.com/hoanganh8389/open-kiot) | POS bán lẻ cho chuỗi cửa hàng (đã có khung API, máy tính giá; màn bán hàng dự kiến) |
 | [tracking-open-library](https://github.com/hoanganh8389/tracking-open-library) | Plugin WordPress: theo dõi cộng đồng của Bizcity Open Library (webhook chỉ đọc, đồng bộ có kiểm, CPT projection) |
-| [opensilk-pilot-dieu-chuyen](https://github.com/hoanganh8389/opensilk-pilot-dieu-chuyen) | Pilot: điều chuyển hàng giữa hai cửa hàng, dựng bằng Business App Starter |
+| [opensilk-pilot](https://github.com/hoanganh8389/opensilk-pilot) | Pilot: điều chuyển hàng giữa hai cửa hàng, dựng bằng Business App Starter |
 
 _Bớt xây hạ tầng. Xây thêm nghiệp vụ. Làm chủ mã nguồn. Làm chủ dữ liệu._
 <!-- opensilk:ecosystem:end -->

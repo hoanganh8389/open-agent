@@ -35,6 +35,9 @@ function where() {
   const up = slugOf(tryGit('remote', 'get-url', 'upstream'));
   return { root, slug: up ?? slugOf(tryGit('remote', 'get-url', 'origin')), remote: up ? 'upstream' : 'origin', config, problem, file: f };
 }
+/** OpenSilk apps often ignore all of .bizcity/ (local evidence lives there): a file nobody can commit would be a silent failure. */
+const ignored = (w, file) => tryGit('-C', w.root, 'check-ignore', '--no-index', '-q', file) !== null;
+const UNIGNORE = 'Git ignores it here. In .gitignore, replace the line ".bizcity/" with these three, so that it can be committed:\n  .bizcity/*\n  !.bizcity/open-agent.json\n  !.bizcity/receipts/';
 const needOwn = (w) => { if (w.remote === 'upstream') stop('this is a working copy of a fork: only the owner of the upstream repository can decide that, in that repository'); return w; };
 const needRepo = (w) => { if (!w.root) stop('not inside a git repository'); if (!w.slug) stop('this repository has no GitHub "origin" yet'); return w; };
 function saveConfig(w, change) {
@@ -44,6 +47,7 @@ function saveConfig(w, change) {
   const next = change(now); const e = configErrors(next); if (e.length) stop(`would write an invalid ${CONFIG_FILE}: ${e.join(', ')}`);
   mkdirSync(dirname(w.file), { recursive: true }); writeFileSync(w.file, `${JSON.stringify(next, null, 2)}\n`);
   say(`Wrote ${CONFIG_FILE}. It takes effect when you commit it to the default branch; only people who can write there can do that.`);
+  if (ignored(w, CONFIG_FILE)) say(UNIGNORE);
 }
 const now = () => new Date().toISOString().replace(/\.\d+Z$/, 'Z');
 function parse(argv) { const o = { _: [] }; for (let i = 0; i < argv.length; i++) if (argv[i].startsWith('--')) { const k = argv[i].slice(2); const v = argv[i + 1]; if (v === undefined) stop(`--${k} needs a value`); (o[k] ??= []).push(v); i++; } else o._.push(argv[i]); return o; }
@@ -74,6 +78,7 @@ const commands = {
     const e = shapeErrors(r); if (e.length) stop(`receipt refused: ${e.join(', ')}${decision !== 'NEW' && decision !== 'KNOWLEDGE' && !o.asset ? ' (name what you used with --asset)' : ''}`);
     const f = join(w.root, RECEIPT_DIR, `${r.receipt_id}.json`); mkdirSync(dirname(f), { recursive: true }); writeFileSync(f, `${JSON.stringify(r, null, 2)}\n`);
     say(`Signed ${d.files} changed file(s): ${RECEIPT_DIR}${r.receipt_id}.json. Commit it with the work.`);
+    if (ignored(w, `${RECEIPT_DIR}${r.receipt_id}.json`)) say(UNIGNORE);
   },
   verify(o) {
     const w = needRepo(where()); const dir = join(w.root, RECEIPT_DIR);
@@ -109,6 +114,7 @@ const commands = {
       const applies = configApplies(w.config, w.slug);
       rows.push(['claimed', w.problem ? `broken  ${w.problem}` : w.config && !applies ? `ignored  the file belongs to ${w.config.repo} (fork?)` : applies && w.config.agents.some((a) => a.id === id && a.status === 'active') ? 'yes' : 'no  optional']);
       rows.push(['shared', applies && w.config.share ? 'yes' : 'no  optional']);
+      rows.push(['committable', ignored(w, CONFIG_FILE) || ignored(w, `${RECEIPT_DIR}x.json`) ? `no  ${UNIGNORE}` : 'ok']);
       const ex = tryGit('ls-files', '--', ':(glob)**/key.pem'); if (ex) rows.push(['SECRET', `a key.pem is tracked by git: ${ex}`]);
     }
     for (const [k, v] of rows) say(`${k.padEnd(11)} ${v}`);
