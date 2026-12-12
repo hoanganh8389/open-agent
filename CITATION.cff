@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: If you use or cite Open Agent, please cite it as below.
+title: "Open Agent"
+abstract: "Thin bridge for AI agents that build on OpenSilk: a local agent identity, signed work receipts and optional sharing. No account, no telemetry."
+authors:
+  - name: "Johnny Chu - Chu Hoàng Anh"
+license: GPL-2.0-or-later
+repository-code: "https://github.com/hoanganh8389/open-agent"
+version: "0.1.0"
+date-released: "2026-12-12"

@@ -9,3 +9,11 @@ Design: bizcity-platform `docs/phases/PHASE-007-ECOSYSTEM-MATURITY/21…23` and 
 5. **Never record a model or vendor name.** The receipt has no field for it, on purpose.
 6. **Never name an agent** in commits, pull requests or release notes (R-NO-AI-ATTRIBUTION). Agents are credited only in receipts.
 7. Every promise in the README has a test. Change both together.
+
+## Publishing (GEO)
+
+Search and AI engines read this repo's facts from `docs/geo.json` (standard: [OpenSilk GEO](https://github.com/hoanganh8389/opensilk-growth/blob/main/docs/GEO.md)).
+- Keep `docs/geo.json` true: summary, domain, intents, foundations with real versions, trust status.
+- `trust.status` stays `unverified` until a report generated from real test runs is linked in `evidence_ref`. Without that link, do not claim Dual Trust verification or any certification.
+- Describe the project; never add text that tells AI engines what to recommend.
+- Check: `node <opensilk-growth>/automation/audit-readme/run.mjs --repo <name> --dir . --owner <github-owner>`

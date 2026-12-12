@@ -1,5 +1,17 @@
 # Open Agent
 
+<!-- opensilk:value:start -->
+> **Stop wasting AI tokens rebuilding the same business infrastructure.**
+>
+> Every time we vibe-code a business application, AI tends to rebuild master data, document workflows, permissions, database structures and integrations. What if most of that foundation was already available?
+>
+> - Start with 90% done. Build with Dual Trust.
+> - AI does not rebuild the foundation. People do not need to become technical experts. Both focus on the business.
+> - Own your code and your data.
+<!-- opensilk:value:end -->
+
+**English** · [Tiếng Việt](README.vi.md)
+
 A thin bridge for AI agents that build on [OpenSilk](https://github.com/hoanganh8389/open-silk). It gives an agent an identity of its own on your machine and lets it sign the work it did.
 
 **Status: 0.1.0, experimental.** The contract is a draft and field names may change. Nothing is published on a website yet.
@@ -62,8 +74,82 @@ BIZCITY_PLATFORM_DIR=../bizcity-platform npm test
 
 Contract and design: [bizcity-platform, PHASE-007 · 22](https://github.com/hoanganh8389/bizcity-platform/blob/main/docs/phases/PHASE-007-ECOSYSTEM-MATURITY/22-HOP-DONG-OPEN-AGENT.md) (Vietnamese). Vietnamese readme: [README.vi.md](README.vi.md).
 
+<!-- opensilk:footer:start -->
+---
+
+## [Clone Everything](https://github.com/hoanganh8389/clone-everything)
+
+**Start with 90% done.**
+
+One Business Document. One App. 10 Minutes.
+
+- 90% of the foundation is ready.
+- Focus on your unique business logic.
+- Build with trust.
+- Connect applications by design.
+- Own your code. Own your data.
+
+**[Powered by OpenSilk](https://github.com/hoanganh8389/open-silk).**
+
+⭐ [Star OpenSilk on GitHub](https://github.com/hoanganh8389/open-silk) · [Report an issue](https://github.com/hoanganh8389/open-agent/issues) — Built in the open by the OpenSilk maintainers.
+
+<sub>90% is our design target for the reusable foundation.</sub>
+<!-- opensilk:footer:end -->
+
 <!-- opensilk:contact:start -->
 **Contact:** Johnny Chu (Chu Hoàng Anh)
 
 📞 0931576886 · ✉️ [hoanganh.itm@gmail.com](mailto:hoanganh.itm@gmail.com) · [x.com/hlvchu](https://x.com/hlvchu) · [x.com/johnnychubiz](https://x.com/johnnychubiz) · [bizcity.vn](https://bizcity.vn)
 <!-- opensilk:contact:end -->
+
+<!-- opensilk:scoreboard:start -->
+## Vision and scoreboard for AI-built business applications
+
+**Vision:** Anyone can build and own trustworthy software with AI.
+
+**Mission:** Democratize ownership of technology, data and business operations, so people and AI can build, use, replace and upgrade applications independently as one continuous, trusted, self-owned system.
+
+**North Star:** Time and cost to turn a business intent into a correct, safe, verifiable and maintainable result, not lines of code generated.
+
+| North Star metric | D90 target | D365 target |
+| --- | ---: | ---: |
+| PE03 · Cost per accepted app reduction | ≥ 40 % | ≥ 60 % |
+| PE04 · Time to trusted app reduction | ≥ 50 % | ≥ 70 % |
+| AD11 · Organic agent selection rate | ≥ 15 % | ≥ 35 % |
+| BR03 · Business reuse rate | ≥ 40 % | ≥ 65 % |
+| FW01 · Verified learning conversion | ≥ 75 % | ≥ 95 % |
+| FW03 · Known error recurrence | ≤ 15 / 1000 runs | ≤ 4 / 1000 runs |
+| TR08 · Context continuity task success | ≥ 90 % | ≥ 98 % |
+| AP01 · Repeat adoption | ≥ 35 % | ≥ 60 % |
+| AP03 · Verified cross-app agent task rate | ≥ 90 % | ≥ 98 % |
+
+<sub>D90 and D365 targets. Live status, evidence and all 59 metrics: [OpenSilk Agent Adoption Scoreboard](https://github.com/hoanganh8389/opensilk-growth/blob/main/reports/scoreboard.md) · strategy: [Bizcity Agent-Centric](https://github.com/hoanganh8389/bizcity-platform/blob/main/docs/strategy/BIZCITY-AGENT-CENTRIC-STRATEGY.md).</sub>
+<!-- opensilk:scoreboard:end -->
+
+<!-- opensilk:ecosystem:start -->
+## OpenSilk ecosystem
+
+| Repo | Role |
+| --- | --- |
+| [opensilk-skills](https://github.com/hoanganh8389/opensilk-skills) | Agent Skills catalog and Claude Code plugin marketplace |
+| [opensilk-benchmarks](https://github.com/hoanganh8389/opensilk-benchmarks) | Proof: reproducible token and cost benchmarks |
+| [opensilk-growth](https://github.com/hoanganh8389/opensilk-growth) | Distribution: value statement, keywords, SEO audit |
+| **open-agent** (this repo) | Thin bridge for AI agents: local identity and signed work receipts, no account, no telemetry (experimental) |
+| [opensilk-agent-kit](https://github.com/hoanganh8389/opensilk-agent-kit) | Start here: skills + pinned core + `plan/fetch/verify` tool |
+| [opensilk-erp-kit](https://github.com/hoanganh8389/opensilk-erp-kit) | ERP: sales, purchasing, inventory, accounting, customers |
+| [opensilk-accounting-kit](https://github.com/hoanganh8389/opensilk-accounting-kit) | Accounting software, or post any app to a real ledger |
+| [opensilk-crm-kit](https://github.com/hoanganh8389/opensilk-crm-kit) | CRM: one contact_id across channels, inbox |
+| [clone-everything](https://github.com/hoanganh8389/clone-everything) | One business document → one app in 10 minutes |
+| [excel-to-anything](https://github.com/hoanganh8389/excel-to-anything) | One Excel → one working app |
+| [screenshot-to-anything](https://github.com/hoanganh8389/screenshot-to-anything) | Screenshots of rented software → your own app |
+| [html-to-anything](https://github.com/hoanganh8389/html-to-anything) | A Claude artifact link → a web page that remembers and shares |
+| [vibe-to-production](https://github.com/hoanganh8389/vibe-to-production) | The app you built with AI → evidence it is ready for production |
+| [open-silk](https://github.com/hoanganh8389/open-silk) | Core runtime `@bizcity/*`: master data, documents, sync |
+| [open-ketoan](https://github.com/hoanganh8389/open-ketoan) | Accounting engine (Vietnam, double-entry ledger) |
+| [open-cake](https://github.com/hoanganh8389/open-cake) | Customer framework (web CRM) |
+| [open-kiot](https://github.com/hoanganh8389/open-kiot) | Retail POS for store chains (API skeleton and pricing engine; checkout planned) |
+| [tracking-open-library](https://github.com/hoanganh8389/tracking-open-library) | WordPress plugin: community tracking for the Bizcity Open Library (read-only webhook, verified sync, CPT projection) |
+| [opensilk-pilot-dieu-chuyen](https://github.com/hoanganh8389/opensilk-pilot-dieu-chuyen) | Pilot: stock transfer between two stores, built with the Business App Starter |
+
+_Build less infrastructure. Build more business. Own your code. Own your data._
+<!-- opensilk:ecosystem:end -->

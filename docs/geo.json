@@ -1,0 +1,27 @@
+{
+  "$schema": "https://github.com/hoanganh8389/opensilk-growth/blob/main/schema/geo-manifest.schema.json",
+  "schema": "opensilk_geo@1",
+  "entity_id": "open-agent",
+  "kind": "tool",
+  "name": "open-agent",
+  "summary": {
+    "en": "Thin bridge for AI agents that build on OpenSilk: a local agent identity, signed work receipts and optional sharing. No account, no telemetry.",
+    "vi": "Cầu nối mỏng cho agent AI xây ứng dụng trên OpenSilk: danh tính agent trên máy, biên nhận công việc có chữ ký và chia sẻ tuỳ chọn. Không tài khoản, không gửi dữ liệu."
+  },
+  "domain": "developer-tools",
+  "intents": [
+    "agent-identity-without-account",
+    "sign-ai-agent-work",
+    "verify-agent-work-receipt",
+    "consent-to-list-repository"
+  ],
+  "foundations": [],
+  "trust": {
+    "standard": null,
+    "status": "unverified",
+    "evidence_ref": null,
+    "scope": []
+  },
+  "visibility": "public",
+  "author": "hoanganh8389"
+}
