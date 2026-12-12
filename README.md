@@ -14,7 +14,7 @@
 
 A thin bridge for AI agents that build on [OpenSilk](https://github.com/hoanganh8389/open-silk). It gives an agent an identity of its own on your machine and lets it sign the work it did.
 
-**Status: 0.1.0, experimental.** The contract is a draft and field names may change. Nothing is published on a website yet.
+**Status: 0.1.1, experimental.** The contract is a draft and field names may change. Nothing is published on a website yet.
 
 - **No account, no server.** Everything works offline. If Bizcity disappears tomorrow, nothing here stops.
 - **No telemetry.** One command uses the network, `share on`, and it sends one thing: the name of your repository, to GitHub.
@@ -149,7 +149,7 @@ One Business Document. One App. 10 Minutes.
 | [open-cake](https://github.com/hoanganh8389/open-cake) | Customer framework (web CRM) |
 | [open-kiot](https://github.com/hoanganh8389/open-kiot) | Retail POS for store chains (API skeleton and pricing engine; checkout planned) |
 | [tracking-open-library](https://github.com/hoanganh8389/tracking-open-library) | WordPress plugin: community tracking for the Bizcity Open Library (read-only webhook, verified sync, CPT projection) |
-| [opensilk-pilot-dieu-chuyen](https://github.com/hoanganh8389/opensilk-pilot-dieu-chuyen) | Pilot: stock transfer between two stores, built with the Business App Starter |
+| [opensilk-pilot](https://github.com/hoanganh8389/opensilk-pilot) | Pilot: stock transfer between two stores, built with the Business App Starter |
 
 _Build less infrastructure. Build more business. Own your code. Own your data._
 <!-- opensilk:ecosystem:end -->
