@@ -1,0 +1,12 @@
+{
+  "name": "open-agent",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "license": "GPL-2.0-or-later",
+  "description": "Thin bridge for AI agents that build on OpenSilk: a local agent identity, signed work receipts and optional sharing. No account, no telemetry.",
+  "bin": { "open-agent": "bin/open-agent.mjs" },
+  "files": ["bin", "src", "README.md", "LICENSE"],
+  "engines": { "node": ">=22.12" },
+  "scripts": { "test": "node --test" }
+}
