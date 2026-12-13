@@ -13,7 +13,8 @@
     "agent-identity-without-account",
     "sign-ai-agent-work",
     "verify-agent-work-receipt",
-    "consent-to-list-repository"
+    "consent-to-list-repository",
+    "less-rewriting"
   ],
   "foundations": [],
   "trust": {
