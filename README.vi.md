@@ -46,7 +46,7 @@ Nó chứng minh người giữ khoá đã ký lời này, về đúng nội dun
 Cả hai là một tệp `.bizcity/open-agent.json` bạn commit vào nhánh chính, nên không cần đăng nhập:
 
 - `claim` nhận agent này là của mình; `unclaim` thu hồi.
-- `share on` đồng ý đưa repo **công khai** lên Bizcity Open Library; `share off` rút lại; `share never` để không bị hỏi nữa.
+- `share on` đồng ý đưa repo **công khai** lên Bizcity Open Library; `share off` rút lại; `share never` để không bị hỏi nữa. Thêm `--silk card|content` để đăng cả tệp Silk ở `docs/silk/` có ghi `sharing: library`: chỉ thẻ, hoặc cả quy tắc.
 
 Bản fork không thừa hưởng hai quyết định này.
 

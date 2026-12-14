@@ -18,6 +18,7 @@ const HELP = `open-agent — local identity and signed receipts for agents that 
   verify [<file>…]          check receipts of this repository (all by default)
   claim | unclaim           list this agent in the repository as yours, or revoke it (a file you commit)
   share on|off|never        list this public repository in Bizcity Open Library, take it out, or never be asked again (a file you commit)
+    [--silk card|content|none]  with "on": also publish docs/silk/ files marked "sharing: library" — title and intent only, or their rules too
   doctor                    what works here and what is missing`;
 const CONFIG_FILE = '.bizcity/open-agent.json';
 const git = (...a) => execFileSync('git', a, { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim();
@@ -96,12 +97,16 @@ const commands = {
     const want = o._[0];
     if (want === 'never') { saveState({ ...state(), never: true }); return say('You will not be asked again on this machine.'); }
     const w = needOwn(needRepo(where())); if (want === 'off') return saveConfig(w, (c) => ({ ...c, share: null })); if (want !== 'on') stop('share on | off | never');
+    // [2026-12-14 05:39 PM Johnny Chu - Chu Hoàng Anh] Q-SILK-3 — chủ repo chọn mức đăng Silk; không chọn thì không đăng.
+    const silk = o.silk?.[0]; if (silk !== undefined && !['card', 'content', 'none'].includes(silk)) stop('--silk card | content | none');
     // the only network call of this tool: is the repository really public?
     const r = await fetch(`${process.env.OPEN_AGENT_GITHUB_API ?? 'https://api.github.com'}/repos/${w.slug}`, { headers: { Accept: 'application/vnd.github+json', 'User-Agent': 'open-agent' } }).catch(() => null);
     if (!r?.ok) stop(r ? `GitHub does not show ${w.slug} as public (HTTP ${r.status}). Private repositories are never listed.` : 'GitHub is not reachable. Nothing was changed.');
     const j = await r.json(); if (j.private !== false) stop('Private repositories are never listed.'); if (j.fork) say('Note: this is a fork. It will be listed as a fork, next to its source.');
-    saveConfig(w, (c) => ({ ...c, share: { public: true, since: now() } }));
+    let level; // without --silk, the level chosen before stays
+    saveConfig(w, (c) => { level = silk ?? c.share?.silk; return { ...c, share: { public: true, since: now(), ...(level && level !== 'none' ? { silk: level } : {}) } }; });
     say('What is shown: what GitHub already shows about the repository (name, description, license, topics, stars, forks, releases) and receipts you commit. Nothing from your machine.');
+    if (level === 'card' || level === 'content') say(`Silk (${level}): files in docs/silk/ marked "sharing: library" and naming this repository are published ${level === 'card' ? 'as cards: title, intent, keywords and a link' : 'with their rules, flow and example'}. Run "share on --silk none" or "share off" to take them back.`);
     if (!j.topics?.includes('opensilk')) say('Add the topic "opensilk" to the repository on GitHub: that is how it is found.');
   },
   doctor() {
