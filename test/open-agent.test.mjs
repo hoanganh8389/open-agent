@@ -108,7 +108,13 @@ test('share: one invitation, then silence; private, unreachable and "never" chan
   const env = { OPEN_AGENT_GITHUB_API: `http://127.0.0.1:${s.address().port}` };
   assert.match((await oaLater(r, h, ['share', 'on'], env)).out, /Private repositories are never listed/); answer = { status: 200, body: { private: true } };
   assert.match((await oaLater(r, h, ['share', 'on'], env)).out, /never listed/); assert.ok(!existsSync(join(r, '.bizcity'))); answer = { status: 200, body: { private: false, fork: false } };
-  const on = await oaLater(r, h, ['share', 'on'], env); s.close(); assert.equal(on.code, 0, on.out); assert.deepEqual(new Set(hits), new Set(['/repos/example/shop-app']), 'nothing but the repository name is sent');
+  const on = await oaLater(r, h, ['share', 'on'], env);
+  const silkOf = () => JSON.parse(readFileSync(join(r, '.bizcity/open-agent.json'), 'utf8')).share.silk;
+  assert.equal(silkOf(), undefined, 'no Silk is published unless asked');
+  assert.match((await oaLater(r, h, ['share', 'on', '--silk', 'content'], env)).out, /Silk \(content\)/); assert.equal(silkOf(), 'content');
+  await oaLater(r, h, ['share', 'on'], env); assert.equal(silkOf(), 'content', 'the level chosen before stays');
+  await oaLater(r, h, ['share', 'on', '--silk', 'none'], env); assert.equal(silkOf(), undefined);
+  assert.match((await oaLater(r, h, ['share', 'on', '--silk', 'all'], env)).out, /card \| content \| none/); hits.length = 1; s.close(); assert.equal(on.code, 0, on.out); assert.deepEqual(new Set(hits), new Set(['/repos/example/shop-app']), 'nothing but the repository name is sent');
   const c = JSON.parse(readFileSync(join(r, '.bizcity/open-agent.json'), 'utf8')); assert.equal(c.share.public, true); assert.deepEqual(c.agents, [], 'sharing does not claim an agent');
   oa(r, h, ['share', 'off']); assert.equal(JSON.parse(readFileSync(join(r, '.bizcity/open-agent.json'), 'utf8')).share, null);
   oa(r, h, ['share', 'never']); assert.doesNotMatch(oa(repo('example/third'), h, ['init']).out, /share on/);

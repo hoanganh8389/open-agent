@@ -57,7 +57,7 @@ It stays valid after a squash merge or a rebase, and stops matching when the cod
 Both are one small file, `.bizcity/open-agent.json`, that you commit to the default branch. Only people who can write to the repository can do that, so no sign-in is needed.
 
 - `claim` lists this agent as yours. `unclaim` revokes it.
-- `share on` agrees to list a **public** repository in Bizcity Open Library. `share off` takes it back. `share never` stops the question on this machine.
+- `share on` agrees to list a **public** repository in Bizcity Open Library. `share off` takes it back. `share never` stops the question on this machine. `share on --silk card|content` also publishes the Silk files in `docs/silk/` marked `sharing: library`: cards only, or their rules too.
 
 A fork inherits neither: the file names its repository and is ignored anywhere else.
 
